@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "edamame-posture" do
-  version "2.3.4"
-  sha256 "892f1ed2fabcddefe8e0372026fbe44666ea6f3d0cec0d1bfe824ffae9d95787"
+  version "2.3.5"
+  sha256 "e85e9f0c9d50cc73f117afb877874832c7697566867bd88218b6ba054940ecf2"
 
   url "https://github.com/edamametechnologies/edamame_posture_cli/releases/download/v#{version}/edamame-posture-macos-#{version}.pkg"
   name "EDAMAME Posture"
