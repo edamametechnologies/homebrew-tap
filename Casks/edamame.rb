@@ -3,7 +3,7 @@
 
 cask "edamame" do
   version "2.3.5"
-  sha256 "d152a178abf51bb2e0392e244660f1c592693942b9cf683ecfb7ede4cbddc030"
+  sha256 "bdfc9c391afc9d9424a18757899409fb0499dc16bb7c7894d9c7a6f4bcf93475"
 
   url "https://github.com/edamametechnologies/edamame_security/releases/download/v#{version}/edamame-macos-#{version}.pkg"
   name "EDAMAME Security"
