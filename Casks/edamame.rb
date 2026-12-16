@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "edamame" do
-  version "2.3.4"
-  sha256 "3ddfb20e6c11a21a7de14b285cb3dce2fc533721d8509e663feea8613317021b"
+  version "2.3.5"
+  sha256 "d152a178abf51bb2e0392e244660f1c592693942b9cf683ecfb7ede4cbddc030"
 
   url "https://github.com/edamametechnologies/edamame_security/releases/download/v#{version}/edamame-macos-#{version}.pkg"
   name "EDAMAME Security"
