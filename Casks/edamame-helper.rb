@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "edamame-helper" do
-  version "2.3.4"
-  sha256 "ff2337230d5200e68dee837f5908c7597a0dcafdbd6bdf0e2c4cc1fdb74c0109"
+  version "2.3.5"
+  sha256 "1b79737cf79bce3f5b3236f9834c769edac9b00b39d6115f6d13a5d6ece1d659"
 
   url "https://github.com/edamametechnologies/edamame_helper/releases/download/v#{version}/edamame-helper-macos-#{version}.pkg"
   name "EDAMAME Helper"
