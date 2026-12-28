@@ -1,14 +1,22 @@
 # typed: true
 # frozen_string_literal: true
 
+# The stable cask's template. The publish job (release_macos_standalone.yml)
+# derives the beta channel's cask from it: the token takes the beta suffix,
+# conflicts_with names this cask instead, and the caveat names the beta helper
+# cask. tools/promote_release.sh makes the inverse change at promotion, so
+# keep those three lines in the shape both steps match.
+
 cask "edamame" do
-  version "2.3.5"
-  sha256 "bdfc9c391afc9d9424a18757899409fb0499dc16bb7c7894d9c7a6f4bcf93475"
+  version "2.4.0"
+  sha256 "84d4ff3739990d684ae8695afff7b1b97b6610d16659844fdec0ad70e0aa3c85"
 
   url "https://github.com/edamametechnologies/edamame_security/releases/download/v#{version}/edamame-macos-#{version}.pkg"
   name "EDAMAME Security"
   desc "Desktop security application with full UI and enhanced capabilities"
   homepage "https://edamame.tech"
+
+  conflicts_with cask: "edamame@beta"
 
   pkg "edamame-macos-#{version}.pkg"
 
