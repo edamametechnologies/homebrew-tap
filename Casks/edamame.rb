@@ -8,8 +8,8 @@
 # keep those three lines in the shape both steps match.
 
 cask "edamame" do
-  version "2.4.0"
-  sha256 "84d4ff3739990d684ae8695afff7b1b97b6610d16659844fdec0ad70e0aa3c85"
+  version "2.4.2"
+  sha256 "a367f7ababedfdbf59158d95fde6f3b0f77c4ab571dafe550a11728ddcf5d00b"
 
   url "https://github.com/edamametechnologies/edamame_security/releases/download/v#{version}/edamame-macos-#{version}.pkg"
   name "EDAMAME Security"
@@ -32,6 +32,9 @@ cask "edamame" do
     
     Note: For full functionality, also install EDAMAME Helper separately:
       brew install --cask edamametechnologies/tap/edamame-helper
+
+    EDAMAME Security is distributed under EDAMAME's terms:
+      https://www.edamame.tech/terms-of-service/terms-of-service
   EOS
 end
 
