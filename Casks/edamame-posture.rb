@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "edamame-posture" do
-  version "2.4.0"
-  sha256 "9eb4a2ab55987590ee22388b17dfec407112cb998aeefbe11b9c0a155f7a4c54"
+  version "2.4.2"
+  sha256 "87fc2a41987730956d364646e061bd1dd524d116852b8053dbb56220066edbd8"
 
   url "https://github.com/edamametechnologies/edamame_posture_cli/releases/download/v#{version}/edamame-posture-macos-#{version}.pkg"
   name "EDAMAME Posture"
@@ -13,8 +13,16 @@ cask "edamame-posture" do
   pkg "edamame-posture-macos-#{version}.pkg"
 
   # launchctl/delete of the LaunchDaemon cover `edamame_posture install-service`;
-  # the configuration file is kept.
+  # the configuration file is kept. The script runs between the two: an AI agent
+  # the kill switch quarantined runs again once the package is gone (an upgrade
+  # quarantines it again when the service starts).
   uninstall launchctl: "com.edamametechnologies.edamame-posture",
+            script:    {
+              executable:   "/usr/local/bin/edamame_posture",
+              args:         ["agent-quarantine-release-all"],
+              sudo:         true,
+              must_succeed: false,
+            },
             delete:    [
               "/Library/LaunchDaemons/com.edamametechnologies.edamame-posture.plist",
               "/usr/local/bin/edamame_posture",
@@ -37,5 +45,9 @@ cask "edamame-posture" do
     then edit /Library/Application Support/EDAMAME/EDAMAME-Posture/edamame_posture.conf
     and restart it with:
       sudo launchctl kickstart -k system/com.edamametechnologies.edamame-posture
+
+    The source code of EDAMAME Posture is licensed under the Apache License 2.0.
+    The distributed binaries also contain the EDAMAME core, which is distributed
+    under EDAMAME's terms: https://www.edamame.tech/terms-of-service/terms-of-service
   EOS
 end
