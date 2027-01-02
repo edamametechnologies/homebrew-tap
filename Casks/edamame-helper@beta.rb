@@ -8,8 +8,8 @@
 # those two lines in the shape both steps match.
 
 cask "edamame-helper@beta" do
-  version "2.4.2"
-  sha256 "14e64db812397eebde59c66d603afc45613358257b647c36bda2b2ba3f2b0c95"
+  version "2.4.3"
+  sha256 "8578aabd39c00ef760c29d83edd15f32af6a86a4c43da9be13eb3c024e75bde3"
 
   url "https://github.com/edamametechnologies/edamame_helper/releases/download/v#{version}/edamame-helper-macos-#{version}.pkg"
   name "EDAMAME Helper"
